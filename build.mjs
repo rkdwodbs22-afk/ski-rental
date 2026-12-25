@@ -1,6 +1,6 @@
 // 사이트를 만듭니다. 실행: node build.mjs  결과: docs/
 // 사이트 주소와 검색 공개 여부는 site.config.json 한 곳에서 정합니다.
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { notFound, pages } from './src/pages.mjs';
@@ -9,6 +9,10 @@ const root = dirname(fileURLToPath(import.meta.url));
 const read = (path) => readFile(join(root, path), 'utf8');
 const cfg = JSON.parse(await read('site.config.json'));
 const photos = JSON.parse(await read('src/photos.json'));
+// 편의 기능의 자바스크립트는 쓰는 페이지에만 넣습니다. 따로 내려받는 파일이 없어 늦게 뜨거나 빠지지 않습니다.
+const scripts = {};
+for (const file of await readdir(join(root, 'src/js'))) scripts[file.slice(0, -3)] = (await read(`src/js/${file}`)).replace(/^\s*\/\/.*\n/gm, '').replace(/^\s+/gm, '');
+const script = (...names) => `<script>${names.map((name) => scripts[name]).join('')}</script>`;
 const site = new URL(cfg.siteUrl);
 if (!site.pathname.endsWith('/')) throw new Error('siteUrl은 /로 끝나야 합니다.');
 
@@ -25,8 +29,10 @@ function helpers(slug) {
   const largest = (name) => `${up}img/${name}-${photos[name].widths.at(-1)}.jpg`;
   const size = (name) => `width="${photos[name].width}" height="${photos[name].height}"`;
   return {
-    cfg, tel, up,
+    cfg, tel, up, script, largest,
     to: (page) => (page ? `${up}${page}/` : up || './'),
+    // "지금은 영업시간입니다" 줄입니다. 뒤에 붙일 말을 영업 중일 때와 아닐 때로 나눠 받습니다.
+    openNow: (yes, no) => `<p class="now" data-open="${cfg.hours.open}" data-close="${cfg.hours.close}" data-from="${cfg.showOpenNow.from}" data-until="${cfg.showOpenNow.until}" data-yes="${esc(yes)}" data-no="${esc(no)}" hidden></p>${script('now')}`,
     photo: (name, { alt, sizes, eager = false }) => `<picture><source type="image/avif" srcset="${set(name, 'avif')}" sizes="${sizes}"><img src="${largest(name)}" srcset="${set(name, 'jpg')}" sizes="${sizes}" ${size(name)} alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></picture>`,
     // 첫 화면 사진: 휴대전화에는 세로로 자른 사진을 씁니다.
     heroPhoto: (alt) => `<picture class="hero-photo">
@@ -71,6 +77,8 @@ const structuredData = (page) => JSON.stringify({
 }).replace(/</g, '\\u003c');
 
 const menu = pages.filter((p) => p.slug);
+// 페이지를 옮길 때 화면이 부드럽게 바뀌게 합니다. style.css에 두면 첫 화면을 그릴 때까지 읽지 못해 가끔 빠집니다.
+const fade = '<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>';
 
 function render(page) {
   const h = helpers(page.slug);
@@ -100,6 +108,7 @@ ${cfg.searchVisible && !isError ? '' : '<meta name="robots" content="noindex">\n
 <link rel="apple-touch-icon" href="${h.up}img/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="${h.up}fonts/display.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="${h.up}fonts/text-400.woff2" crossorigin>
+${fade}
 <link rel="stylesheet" href="${h.up}style.css">
 ${isError ? '' : `<script type="application/ld+json">${structuredData(page)}</script>\n`}</head>
 <body>
@@ -125,6 +134,7 @@ ${isError ? '' : `<script type="application/ld+json">${structuredData(page)}</sc
   </div>
 </footer>
 <nav class="bar" aria-label="빠른 메뉴"><a class="call" href="${tel}">전화하기</a><a href="${h.to('price')}"${current('price')}>요금</a><a href="${h.to('pickup')}"${current('pickup')}>픽업</a><a href="${h.to('location')}"${current('location')}>길찾기</a></nav>
+${script('menu')}
 </body>
 </html>
 `;

@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/display.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/text-400.woff2" crossorigin>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://rkdwodbs22-afk.github.io/ski-rental/#shop","name":"지산리조트 뽀드득렌탈샵","alternateName":["뽀드득렌탈샵","지산 뽀드득렌탈샵"],"description":"지산리조트 근처에서 스키·스노보드 장비와 스키복·보드복을 빌려주고 스키·스노보드 강습을 하는 렌탈샵입니다.","url":"https://rkdwodbs22-afk.github.io/ski-rental/","telephone":"+82-31-637-1141","image":["https://rkdwodbs22-afk.github.io/ski-rental/img/hero-wide-1440.jpg","https://rkdwodbs22-afk.github.io/ski-rental/img/boards-1200.jpg","https://rkdwodbs22-afk.github.io/ski-rental/img/wear-room-1123.jpg"],"address":{"@type":"PostalAddress","streetAddress":"마장면 지산로 150","addressLocality":"이천시","addressRegion":"경기도","postalCode":"17390","addressCountry":"KR"},"geo":{"@type":"GeoCoordinates","latitude":37.21356,"longitude":127.35933},"hasMap":"https://map.naver.com/p/entry/place/1363015159","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"03:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키 장비 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스노보드 장비 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키복·보드복 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키 강습"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스노보드 강습"}}],"sameAs":["https://map.naver.com/p/entry/place/1363015159","https://maps.app.goo.gl/MyPTjpciLnC71vjK7","https://www.instagram.com/bbododok_ski/"]},{"@type":"WebSite","@id":"https://rkdwodbs22-afk.github.io/ski-rental/#website","name":"지산리조트 뽀드득렌탈샵","url":"https://rkdwodbs22-afk.github.io/ski-rental/","inLanguage":"ko","publisher":{"@id":"https://rkdwodbs22-afk.github.io/ski-rental/#shop"}}]}</script>
 </head>
@@ -46,6 +47,27 @@
       <h1><span class="hero-name">지산리조트 뽀드득렌탈샵</span> <span class="hero-line">새벽 3시까지<br> 불 켜져 있습니다</span></h1>
       <div class="lamps" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
       <p class="lamp-hours"><span>오전 8시부터</span> <span>새벽 3시까지</span></p>
+      <p class="now" data-open="8" data-close="3" data-from="2026-12-24" data-until="2027-02-28" data-yes="새벽 3시에 닫습니다." data-no="오전 8시에 엽니다." hidden></p><script>(() => {
+const line = document.currentScript.previousElementSibling;
+const { open, close, from, until, yes, no } = line.dataset;
+const lit = (close - open + 24) % 24 || 24;
+const show = () => {
+const korea = new Date(Date.now() + 9 * 3600 * 1000);
+const today = korea.toISOString().slice(0, 10);
+const at = (korea.getUTCHours() - open + 24) % 24;
+const season = today >= from && today <= until;
+const head = document.createElement('b');
+head.textContent = at < lit ? '지금은 영업시간입니다.' : '지금은 영업시간이 아닙니다.';
+line.replaceChildren(head, ` ${at < lit ? yes : no}`);
+line.hidden = !season;
+line.classList.toggle('off', at >= lit);
+document.querySelectorAll('.lamps i').forEach((lamp, i) => lamp.classList.toggle('at', season && i === at));
+};
+show();
+setInterval(show, 60000);
+document.addEventListener('visibilitychange', show);
+})();
+</script>
     </div>
     <dl class="facts">
       <div><dt>시즌</dt><dd>26/27시즌 12월 24일 오픈</dd></div>
@@ -84,11 +106,11 @@
       <p class="lead">매장과 RS존 사이는 무료 픽업 차로 오갑니다. RS존은 렌탈샵 전용 주차장입니다.</p>
     </div>
     <ol class="steps">
-      <li><span class="n" aria-hidden="true">1</span><h3>매장에서 빌리기</h3><p>장비와 옷을 고릅니다.</p></li>
-      <li><span class="n" aria-hidden="true">2</span><h3>RS존으로 이동</h3><p>짐은 매장에 맡기고 픽업 차를 탑니다.</p></li>
-      <li><span class="n" aria-hidden="true">3</span><h3>스키장 이용</h3><p>마음껏 타고 옵니다.</p></li>
-      <li><span class="n" aria-hidden="true">4</span><h3>픽업 전화</h3><p>RS존에서 매장으로 전화합니다.</p></li>
-      <li><span class="n" aria-hidden="true">5</span><h3>반납</h3><p>장비를 돌려주고 짐을 찾습니다.</p></li>
+      <li style="--i:0"><span class="n" aria-hidden="true">1</span><h3>매장에서 빌리기</h3><p>장비와 옷을 고릅니다.</p></li>
+      <li style="--i:1"><span class="n" aria-hidden="true">2</span><h3>RS존으로 이동</h3><p>짐은 매장에 맡기고 픽업 차를 탑니다.</p></li>
+      <li style="--i:2"><span class="n" aria-hidden="true">3</span><h3>스키장 이용</h3><p>마음껏 타고 옵니다.</p></li>
+      <li style="--i:3"><span class="n" aria-hidden="true">4</span><h3>픽업 전화</h3><p>RS존에서 매장으로 전화합니다.</p></li>
+      <li style="--i:4"><span class="n" aria-hidden="true">5</span><h3>반납</h3><p>장비를 돌려주고 짐을 찾습니다.</p></li>
     </ol>
     <p class="more"><a class="btn" href="pickup/">픽업 이용 방법 보기</a></p>
   </div>
@@ -121,5 +143,18 @@
   </div>
 </footer>
 <nav class="bar" aria-label="빠른 메뉴"><a class="call" href="tel:031-637-1141">전화하기</a><a href="price/">요금</a><a href="pickup/">픽업</a><a href="location/">길찾기</a></nav>
+<script>(() => {
+const menu = document.querySelector('.menu');
+menu.classList.add('live');
+menu.addEventListener('click', (e) => { if (e.target === menu) menu.open = false; });
+document.addEventListener('keydown', (e) => {
+if (e.key !== 'Escape' || !menu.open) return;
+menu.open = false;
+menu.firstElementChild.focus();
+});
+addEventListener('pagehide', () => { menu.open = false; });
+document.addEventListener('touchstart', () => {}, { passive: true });
+})();
+</script>
 </body>
 </html>

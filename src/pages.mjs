@@ -1,5 +1,6 @@
 // 페이지 본문입니다. 글을 고칠 때는 이 파일을 고치고 `node build.mjs`를 실행합니다.
-// h = { cfg, to(페이지), photo(이름, 옵션), tel, external(주소, 글) }
+// h는 build.mjs의 helpers가 만듭니다: cfg(설정), tel(전화 링크), to(페이지), photo(사진), script(기능), openNow(영업시간 안내)
+// <template> 안의 내용은 바로 뒤의 스크립트가 꺼내 놓습니다. 자바스크립트가 없으면 나타나지 않으므로 꼭 필요한 안내는 넣지 않습니다.
 
 const steps = [
   ['매장에서 빌리기', '장비와 옷을 고릅니다.'],
@@ -23,6 +24,48 @@ const lamps = ({ open, close }) => {
   return Array.from({ length: 24 }, (_, i) => (i < lit ? `<i style="--i:${i}"></i>` : '<i class="off"></i>')).join('');
 };
 
+const pick = (type, name, value, label = value, on = false) => `<label class="pick"><input type="${type}" name="${name}" value="${value}"${on ? ' checked' : ''}><span>${label}</span></label>`;
+
+// 누르면 글이 "복사했습니다"로 바뀌는 단추입니다. 두 글을 겹쳐 두어 단추 크기가 변하지 않습니다.
+const copyButton = (label, more = '') => `<button class="btn copy" type="button"${more}><span>${label}</span><span aria-hidden="true">복사했습니다</span></button>`;
+const copyStatus = '<span class="said" role="status"></span>';
+
+const memo = (h) => `<template><details class="memo">
+        <summary class="btn btn-solid"><span class="open">전화 메모 만들기</span><span class="shut">전화 메모 접기</span></summary>
+        <form autocomplete="off">
+          <div>
+            <label class="day">오는 날<input type="date" name="day"></label>
+            <fieldset class="time"><legend>탈 시간</legend><div class="picks">${['오전', '오후', '야간', '심야'].map((t) => pick('checkbox', 'time', t)).join('')}</div></fieldset>
+            <div class="people"></div>
+            <template><fieldset class="person">
+              <legend></legend><button class="text-btn drop" type="button">빼기</button>
+              ${pick('radio', 'kind', '스키')}${pick('radio', 'kind', '스노보드')}
+              ${pick('checkbox', 'more', '어린이')}${pick('checkbox', 'more', '옷도 빌림', '옷도 빌리기')}
+              <label class="size">키<input name="tall" inputmode="numeric" maxlength="6">cm</label>
+              <label class="size">신발<input name="foot" inputmode="numeric" maxlength="6">mm</label>
+            </fieldset><p class="undo"><span></span> <button class="text-btn" type="button">되돌리기</button></p></template>
+            <button class="btn add" type="button">한 명 더 추가</button>
+            <p class="full note" hidden>열 명까지 적을 수 있습니다. 더 많으면 인원만 전화로 알려 주세요.</p>
+            <fieldset class="ask"><legend>함께 물어볼 것</legend><div class="picks">${['요금', '결제와 할인', '리프트 패키지', '헬멧·고글·보호대', '강습비', '마지막 픽업 시각', '주차할 곳'].map((a, i) => pick('checkbox', 'ask', a, a, !i)).join('')}</div></fieldset>
+          </div>
+          <section class="paper" aria-label="전화 메모">
+            <p class="paper-text"></p>
+            <p class="more"><a class="btn btn-call" href="${h.tel}">전화하기</a>${copyButton('메모 복사', ` data-head="${h.cfg.name} ${h.cfg.phone}"`)}${copyStatus}</p>
+            <p class="note">이 메모는 매장으로 보내지지 않습니다. 보면서 전화해 주세요.</p>
+          </section>
+        </form>
+      </details></template>${h.script('copy', 'memo')}`;
+
+const gallery = [
+  ['hero-wide', '밤의 매장', '밤에 간판과 창에 불이 켜진 매장 정면'],
+  ['boards', '스노보드 거치대', '거치대에 층층이 걸린 스노보드'],
+  ['gear', '보드와 짧은 스키, 부츠', '바닥에 세워 둔 스노보드와 짧은 스키, 부츠 상자'],
+  ['wear-room', '스키복과 보드복', '전구 조명 아래 스키복과 보드복이 걸린 매장 안'],
+  ['wear-aisle', '의류 통로', '색색의 스키복과 보드복이 걸린 매장 통로'],
+  ['hats', '모자와 장갑', '벽에 걸린 털모자와 비니, 장갑, 양말'],
+  ['helmets', '헬멧', '벽에 줄지어 걸린 흰색과 검은색 헬멧'],
+];
+
 export const pages = [
   {
     slug: '',
@@ -37,6 +80,7 @@ export const pages = [
       <h1><span class="hero-name">${h.cfg.fullName}</span> <span class="hero-line">새벽 3시까지<br> 불 켜져 있습니다</span></h1>
       <div class="lamps" aria-hidden="true">${lamps(h.cfg.hours)}</div>
       <p class="lamp-hours"><span>오전 8시부터</span> <span>새벽 3시까지</span></p>
+      ${h.openNow('새벽 3시에 닫습니다.', '오전 8시에 엽니다.')}
     </div>
     <dl class="facts">
       <div><dt>시즌</dt><dd>${h.cfg.season}</dd></div>
@@ -75,7 +119,7 @@ export const pages = [
       <p class="lead">매장과 RS존 사이는 무료 픽업 차로 오갑니다. RS존은 렌탈샵 전용 주차장입니다.</p>
     </div>
     <ol class="steps">
-      ${steps.map(([t, d], i) => `<li><span class="n" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n      ')}
+      ${steps.map(([t, d], i) => `<li style="--i:${i}"><span class="n" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n      ')}
     </ol>
     <p class="more"><a class="btn" href="${h.to('pickup')}">픽업 이용 방법 보기</a></p>
   </div>
@@ -109,6 +153,7 @@ ${head(h, '렌탈 요금 문의', '요금은 장비 종류와 이용 시간에 �
     <h2 class="phone-title">요금 문의 전화</h2>
     <p><a class="phone" href="${h.tel}">${h.cfg.phone}</a></p>
     <p>영업시간은 ${h.cfg.hours.text}입니다.</p>
+    ${h.openNow('바로 전화하셔도 됩니다.', '오전 8시부터 전화해 주세요.')}
   </div>
 </section>
 <section class="band">
@@ -123,6 +168,7 @@ ${head(h, '렌탈 요금 문의', '요금은 장비 종류와 이용 시간에 �
         <li>키와 신발 사이즈</li>
       </ul>
       <p>미리 적어 두고 전화하면 한 번에 물어볼 수 있습니다.</p>
+      ${memo(h)}
     </div>
   </div>
 </section>
@@ -153,7 +199,7 @@ ${head(h, '렌탈 요금 문의', '요금은 장비 종류와 이용 시간에 �
       <div><dt>숏스키, 인라인스키, 해머보드</dt><dd>이번 시즌 대여 여부와 요금</dd></div>
       <div><dt>리프트 패키지</dt><dd>패키지 구성과 요금</dd></div>
       <div><dt>결제와 할인</dt><dd>결제 방법, 예약금, 할인 대상</dd></div>
-      <div><dt>강습비</dt><dd>인원과 시간에 따른 요금. <a class="keep" href="${h.to('lesson')}">강습 과정</a>은 따로 정리했습니다.</dd></div>
+      <div><dt>강습비</dt><dd>인원과 시간에 따른 요금. <span class="keep"><a href="${h.to('lesson')}">강습 과정</a>은</span> 따로 정리했습니다.</dd></div>
     </dl>
   </div>
 </section>`,
@@ -166,11 +212,14 @@ ${head(h, '렌탈 요금 문의', '요금은 장비 종류와 이용 시간에 �
     description: '뽀드득렌탈샵에서 스키와 스노보드 강습을 받을 수 있습니다. 입문과 중급 과정에서 배우는 순서를 확인하고, 강습비와 예약은 031-637-1141로 문의해 주세요.',
     body: (h) => `
 ${head(h, '지산리조트 <span class="keep">스키·스노보드</span> 강습', '어린이부터 성인까지, 기초부터 상급까지 수준에 맞춰 가르칩니다.')}
+<div class="sports">
+  <fieldset class="wrap"><legend>어떤 종목을 배우나요?</legend><div class="picks">${pick('radio', 'sport', 'both', '둘 다 보기', true)}${pick('radio', 'sport', 'board', '스노보드만')}${pick('radio', 'sport', 'ski', '스키만')}</div></fieldset>
+</div>
 <section class="band white">
   <div class="wrap split">
     <h2>입문 과정</h2>
     <div>
-      <p>장비 이름과 신는 법부터 배웁니다. 4번과 5번만 종목에 따라 다릅니다.</p>
+      <p>장비 이름과 신는 법부터 배웁니다.<span class="both"> 4번과 5번만 종목에 따라 다릅니다.</span></p>
       <table>
         <thead><tr><th scope="col">순서</th><th scope="col">스노보드</th><th scope="col">스키</th></tr></thead>
         <tbody>
@@ -183,10 +232,10 @@ ${head(h, '지산리조트 <span class="keep">스키·스노보드</span> 강습
         </tbody>
       </table>
       <dl class="terms">
-        <div><dt>BBP</dt><dd>보드 위에 서는 기본자세입니다.</dd></div>
-        <div><dt>사이드슬립</dt><dd>보드를 가로로 두고 미끄러져 내려오는 기술입니다.</dd></div>
-        <div><dt>플루그 화렌</dt><dd>스키 뒤쪽을 벌려 A자로 만들고 내려오는 기술입니다.</dd></div>
-        <div><dt>플루그 보겐</dt><dd>A자를 유지하면서 방향을 바꾸는 기술입니다.</dd></div>
+        <div class="board"><dt>BBP</dt><dd>보드 위에 서는 기본자세입니다.</dd></div>
+        <div class="board"><dt>사이드슬립</dt><dd>보드를 가로로 두고 미끄러져 내려오는 기술입니다.</dd></div>
+        <div class="ski"><dt>플루그 화렌</dt><dd>스키 뒤쪽을 벌려 A자로 만들고 내려오는 기술입니다.</dd></div>
+        <div class="ski"><dt>플루그 보겐</dt><dd>A자를 유지하면서 방향을 바꾸는 기술입니다.</dd></div>
       </dl>
     </div>
   </div>
@@ -195,7 +244,7 @@ ${head(h, '지산리조트 <span class="keep">스키·스노보드</span> 강습
   <div class="wrap split">
     <h2>중급 과정</h2>
     <div>
-      <p>턴을 다듬고, 마지막에 트릭과 숏턴을 배웁니다.</p>
+      <p>턴을 다듬고, 마지막에 <span class="board">트릭</span><span class="both">과 </span><span class="ski">숏턴</span>을 배웁니다.</p>
       <table>
         <thead><tr><th scope="col">순서</th><th scope="col">스노보드</th><th scope="col">스키</th></tr></thead>
         <tbody>
@@ -232,11 +281,11 @@ ${head(h, '무료 픽업 이용 방법', '매장과 RS존 사이를 무료로 �
   <div class="wrap">
     <h2>발자국만 따라오세요</h2>
     <ol class="trail">
-      <li><span class="print" aria-hidden="true"></span><div><h3>매장에서 빌리기</h3><p>장비와 옷을 고릅니다. 개인 짐은 매장에 맡길 수 있습니다.</p></div></li>
-      <li><span class="print" aria-hidden="true"></span><div><h3>RS존으로 이동</h3><p>무료 픽업 차를 타고 RS존까지 갑니다.</p></div></li>
-      <li><span class="print" aria-hidden="true"></span><div><h3>스키장 이용</h3><p>마음껏 타고 옵니다.</p></div></li>
-      <li><span class="print" aria-hidden="true"></span><div><h3>RS존에서 전화</h3><p>RS존으로 와서 <a href="${h.tel}">${h.cfg.phone}</a>로 픽업을 요청합니다.</p></div></li>
-      <li><span class="print" aria-hidden="true"></span><div><h3>매장에서 반납</h3><p>장비를 돌려주고 맡긴 짐을 찾습니다.</p></div></li>
+      <li style="--i:0"><span class="print" aria-hidden="true"></span><div><h3>매장에서 빌리기</h3><p>장비와 옷을 고릅니다. 개인 짐은 매장에 맡길 수 있습니다.</p></div></li>
+      <li style="--i:1"><span class="print" aria-hidden="true"></span><div><h3>RS존으로 이동</h3><p>무료 픽업 차를 타고 RS존까지 갑니다.</p></div></li>
+      <li style="--i:2"><span class="print" aria-hidden="true"></span><div><h3>스키장 이용</h3><p>마음껏 타고 옵니다.</p></div></li>
+      <li style="--i:3"><span class="print" aria-hidden="true"></span><div><h3>RS존에서 전화</h3><p>RS존으로 와서 <span class="keep"><a href="${h.tel}">${h.cfg.phone}</a>로</span> 픽업을 요청합니다.</p></div></li>
+      <li style="--i:4"><span class="print" aria-hidden="true"></span><div><h3>매장에서 반납</h3><p>장비를 돌려주고 맡긴 짐을 찾습니다.</p></div></li>
     </ol>
   </div>
 </section>
@@ -264,7 +313,7 @@ ${head(h, '뽀드득렌탈샵 오시는 길', `${h.cfg.address.full}에 있습�
       <h2>지산로 150</h2>
       <p class="more"><a class="btn btn-solid" href="${h.cfg.links.naverMap}">네이버 지도에서 보기</a> <a class="btn" href="${h.cfg.links.googleMap}">구글 지도에서 보기</a></p>
       <dl class="rows">
-        <div><dt>도로명 주소</dt><dd>${h.cfg.address.full} <span class="keep">(우편번호 ${h.cfg.address.postalCode})</span></dd></div>
+        <div><dt>도로명 주소</dt><dd>${h.cfg.address.full} <span class="keep">(우편번호 ${h.cfg.address.postalCode})</span><template><div class="tools" data-name="${h.cfg.fullName}" data-address="${h.cfg.address.full}">${copyButton('주소 복사')}<button class="btn" type="button">일행에게 보내기</button>${copyStatus}</div></template>${h.script('copy', 'address')}</dd></div>
         <div><dt>옛 주소</dt><dd>${h.cfg.address.old}</dd></div>
         <div><dt>전화</dt><dd><a class="tap" href="${h.tel}">${h.cfg.phone}</a></dd></div>
         <div><dt>영업시간</dt><dd>${h.cfg.hours.text}</dd></div>
@@ -294,7 +343,7 @@ ${head(h, '뽀드득렌탈샵 오시는 길', `${h.cfg.address.full}에 있습�
     <h2>차로 오는 길</h2>
     <div>
       <p>내비게이션에 ‘지산로 150’을 입력하세요. 주차할 곳은 전화로 안내합니다.</p>
-      <p>스키장까지는 매장에서 RS존으로 가는 <a class="keep" href="${h.to('pickup')}">무료 픽업</a>을 이용할 수 있습니다.</p>
+      <p>스키장까지는 매장에서 RS존으로 가는 <span class="keep"><a href="${h.to('pickup')}">무료 픽업</a>을</span> 이용할 수 있습니다.</p>
     </div>
   </div>
 </section>`,
@@ -312,7 +361,7 @@ ${head(h, '뽀드득렌탈샵 이용안내', `예약은 전화로 받습니다. 
     <h2>대여에서 반납까지</h2>
     <div>
       <ol class="route">
-        <li><a href="${h.tel}">${h.cfg.phone}</a>로 전화해 예약합니다.</li>
+        <li><span class="keep"><a href="${h.tel}">${h.cfg.phone}</a>로</span> 전화해 예약합니다.</li>
         <li>매장에서 장비와 옷을 고르고 짐을 맡깁니다.</li>
         <li>무료 픽업 차로 RS존까지 이동해 스키장을 이용합니다.</li>
         <li>RS존에서 매장으로 전화해 픽업을 요청합니다.</li>
@@ -329,12 +378,12 @@ ${head(h, '뽀드득렌탈샵 이용안내', `예약은 전화로 받습니다. 
       <div><h3>야간이나 심야에도 빌리고 반납할 수 있나요?</h3><p>네. ${h.cfg.hours.text} 영업합니다. 마지막 대여와 반납 시각은 전화로 확인해 주세요.</p></div>
       <div><h3>요금은 얼마인가요?</h3><p>장비 종류와 이용 시간에 따라 다릅니다. 26/27시즌 요금은 전화로 안내합니다. <a href="${h.to('price')}">전화할 때 알려 주시면 좋은 내용</a>을 정리해 두었습니다.</p></div>
       <div><h3>스키복과 보드복도 빌릴 수 있나요?</h3><p>네. 스키와 스노보드 장비뿐 아니라 스키복과 보드복도 빌릴 수 있습니다.</p></div>
-      <div><h3>처음 타는데 강습도 받을 수 있나요?</h3><p>네. 스키와 스노보드 강습을 모두 합니다. 입문 과정은 장비 신는 법부터 시작합니다. <a class="keep" href="${h.to('lesson')}">강습 과정</a>에서 순서를 볼 수 있습니다.</p></div>
+      <div><h3>처음 타는데 강습도 받을 수 있나요?</h3><p>네. 스키와 스노보드 강습을 모두 합니다. 입문 과정은 장비 신는 법부터 시작합니다. <span class="keep"><a href="${h.to('lesson')}">강습 과정</a>에서</span> 순서를 볼 수 있습니다.</p></div>
       <div><h3>어린이도 이용할 수 있나요?</h3><p>네. 어린이와 가족, 단체 손님도 이용할 수 있습니다. 어린이 부츠와 옷 사이즈는 전화로 확인해 주세요.</p></div>
       <div><h3>짐을 맡길 수 있나요?</h3><p>네. 스키장에 다녀오는 동안 개인 짐을 매장에 맡길 수 있습니다.</p></div>
       <div><h3>매장에서 스키장까지는 어떻게 가나요?</h3><p>매장에서 RS존까지 무료 픽업 차를 탑니다. RS존은 렌탈샵 전용 주차장입니다.</p></div>
       <div><h3>주차할 수 있나요?</h3><p>주차할 곳은 전화로 안내합니다. 오기 전에 물어봐 주세요.</p></div>
-      <div><h3>매장은 어디에 있나요?</h3><p>${h.cfg.address.full}입니다. <a class="keep" href="${h.to('location')}">오시는 길</a>에 지도 링크와 버스 편이 있습니다.</p></div>
+      <div><h3>매장은 어디에 있나요?</h3><p>${h.cfg.address.full}입니다. <span class="keep"><a href="${h.to('location')}">오시는 길</a>에</span> 지도 링크와 버스 편이 있습니다.</p></div>
     </div>
   </div>
 </section>
@@ -372,15 +421,17 @@ ${head(h, '뽀드득렌탈샵 소개', '23/24시즌에 문을 연 <span class="k
 <section class="band">
   <div class="wrap">
     <h2>매장 둘러보기</h2>
+    <p class="lead">사진을 누르면 크게 볼 수 있습니다.</p>
     <div class="gallery">
-      <figure class="g-wide">${h.photo('hero-wide', { alt: '밤에 간판과 창에 불이 켜진 매장 정면', sizes: '(min-width:900px) 1136px, 100vw' })}<figcaption>밤의 매장</figcaption></figure>
-      <figure>${h.photo('boards', { alt: '거치대에 층층이 걸린 스노보드', sizes: '(min-width:900px) 560px, 100vw' })}<figcaption>스노보드 거치대</figcaption></figure>
-      <figure>${h.photo('gear', { alt: '바닥에 세워 둔 스노보드와 짧은 스키, 부츠 상자', sizes: '(min-width:900px) 560px, 100vw' })}<figcaption>보드와 짧은 스키, 부츠</figcaption></figure>
-      <figure>${h.photo('wear-room', { alt: '전구 조명 아래 스키복과 보드복이 걸린 매장 안', sizes: '(min-width:900px) 560px, 100vw' })}<figcaption>스키복과 보드복</figcaption></figure>
-      <figure>${h.photo('wear-aisle', { alt: '색색의 스키복과 보드복이 걸린 매장 통로', sizes: '(min-width:900px) 560px, 100vw' })}<figcaption>의류 통로</figcaption></figure>
-      <figure>${h.photo('hats', { alt: '벽에 걸린 털모자와 비니, 장갑, 양말', sizes: '(min-width:900px) 560px, 100vw' })}<figcaption>모자와 장갑</figcaption></figure>
-      <figure>${h.photo('helmets', { alt: '벽에 줄지어 걸린 흰색과 검은색 헬멧', sizes: '(min-width:900px) 560px, 100vw' })}<figcaption>헬멧</figcaption></figure>
+      ${gallery.map(([name, caption, alt], i) => `<figure${i ? '' : ' class="g-wide"'}><a href="${h.largest(name)}" title="크게 보기">${h.photo(name, { alt, sizes: `(min-width:900px) ${i ? 560 : 1136}px, 100vw` })}</a><figcaption>${caption}</figcaption></figure>`).join('\n      ')}
     </div>
+    <template><dialog class="viewer" aria-label="매장 사진 크게 보기">
+      <div class="reel" tabindex="0" role="group" aria-label="사진"></div>
+      <div class="viewer-foot">
+        <p aria-live="polite"></p>
+        <button class="btn" type="button" data-turn="-1">이전</button><button class="btn" type="button" data-turn="1">다음</button><button class="btn shut-photo" type="button" autofocus>닫기</button>
+      </div>
+    </dialog></template>${h.script('photos')}
   </div>
 </section>
 <section class="band white">

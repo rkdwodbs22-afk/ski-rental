@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/display.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/text-400.woff2" crossorigin>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://rkdwodbs22-afk.github.io/ski-rental/#shop","name":"지산리조트 뽀드득렌탈샵","alternateName":["뽀드득렌탈샵","지산 뽀드득렌탈샵"],"description":"지산리조트 근처에서 스키·스노보드 장비와 스키복·보드복을 빌려주고 스키·스노보드 강습을 하는 렌탈샵입니다.","url":"https://rkdwodbs22-afk.github.io/ski-rental/","telephone":"+82-31-637-1141","image":["https://rkdwodbs22-afk.github.io/ski-rental/img/hero-wide-1440.jpg","https://rkdwodbs22-afk.github.io/ski-rental/img/boards-1200.jpg","https://rkdwodbs22-afk.github.io/ski-rental/img/wear-room-1123.jpg"],"address":{"@type":"PostalAddress","streetAddress":"마장면 지산로 150","addressLocality":"이천시","addressRegion":"경기도","postalCode":"17390","addressCountry":"KR"},"geo":{"@type":"GeoCoordinates","latitude":37.21356,"longitude":127.35933},"hasMap":"https://map.naver.com/p/entry/place/1363015159","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"03:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키 장비 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스노보드 장비 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키복·보드복 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키 강습"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스노보드 강습"}}],"sameAs":["https://map.naver.com/p/entry/place/1363015159","https://maps.app.goo.gl/MyPTjpciLnC71vjK7","https://www.instagram.com/bbododok_ski/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"첫 화면","item":"https://rkdwodbs22-afk.github.io/ski-rental/"},{"@type":"ListItem","position":2,"name":"오시는 길","item":"https://rkdwodbs22-afk.github.io/ski-rental/location/"}]}]}</script>
 </head>
@@ -48,7 +49,47 @@
       <h2>지산로 150</h2>
       <p class="more"><a class="btn btn-solid" href="https://map.naver.com/p/entry/place/1363015159">네이버 지도에서 보기</a> <a class="btn" href="https://maps.app.goo.gl/MyPTjpciLnC71vjK7">구글 지도에서 보기</a></p>
       <dl class="rows">
-        <div><dt>도로명 주소</dt><dd>경기도 이천시 마장면 지산로 150 <span class="keep">(우편번호 17390)</span></dd></div>
+        <div><dt>도로명 주소</dt><dd>경기도 이천시 마장면 지산로 150 <span class="keep">(우편번호 17390)</span><template><div class="tools" data-name="지산리조트 뽀드득렌탈샵" data-address="경기도 이천시 마장면 지산로 150"><button class="btn copy" type="button"><span>주소 복사</span><span aria-hidden="true">복사했습니다</span></button><button class="btn" type="button">일행에게 보내기</button><span class="said" role="status"></span></div></template><script>const copyOnPress = (button, getText) => {
+const status = button.parentElement.querySelector('[role=status]');
+let timer;
+button.addEventListener('click', async () => {
+const text = getText();
+let ok = true;
+try {
+await navigator.clipboard.writeText(text);
+} catch {
+const area = document.createElement('textarea');
+area.value = text;
+area.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+button.after(area);
+area.select();
+ok = document.execCommand('copy');
+area.remove();
+button.focus({ preventScroll: true });
+}
+button.classList.toggle('done', ok);
+status.classList.toggle('shown', !ok);
+status.textContent = ok ? '복사했습니다.' : '복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.';
+clearTimeout(timer);
+timer = setTimeout(() => {
+button.classList.remove('done');
+status.classList.remove('shown');
+status.textContent = '';
+}, ok ? 2000 : 8000);
+});
+};
+(() => {
+const holder = document.currentScript.previousElementSibling;
+const tools = holder.content.firstElementChild;
+const [copy, share] = tools.querySelectorAll('button');
+const { name, address } = tools.dataset;
+copyOnPress(copy, () => address);
+if (navigator.share) {
+share.addEventListener('click', () => navigator.share({ title: name, text: `${name}\n${address}`, url: location.origin + location.pathname }).catch(() => {}));
+} else share.remove();
+holder.replaceWith(tools);
+})();
+</script></dd></div>
         <div><dt>옛 주소</dt><dd>경기도 이천시 마장면 해월리 82-1</dd></div>
         <div><dt>전화</dt><dd><a class="tap" href="tel:031-637-1141">031-637-1141</a></dd></div>
         <div><dt>영업시간</dt><dd>오전 8시부터 다음 날 새벽 3시까지</dd></div>
@@ -78,7 +119,7 @@
     <h2>차로 오는 길</h2>
     <div>
       <p>내비게이션에 ‘지산로 150’을 입력하세요. 주차할 곳은 전화로 안내합니다.</p>
-      <p>스키장까지는 매장에서 RS존으로 가는 <a class="keep" href="../pickup/">무료 픽업</a>을 이용할 수 있습니다.</p>
+      <p>스키장까지는 매장에서 RS존으로 가는 <span class="keep"><a href="../pickup/">무료 픽업</a>을</span> 이용할 수 있습니다.</p>
     </div>
   </div>
 </section>
@@ -95,5 +136,18 @@
   </div>
 </footer>
 <nav class="bar" aria-label="빠른 메뉴"><a class="call" href="tel:031-637-1141">전화하기</a><a href="../price/">요금</a><a href="../pickup/">픽업</a><a href="../location/" aria-current="page">길찾기</a></nav>
+<script>(() => {
+const menu = document.querySelector('.menu');
+menu.classList.add('live');
+menu.addEventListener('click', (e) => { if (e.target === menu) menu.open = false; });
+document.addEventListener('keydown', (e) => {
+if (e.key !== 'Escape' || !menu.open) return;
+menu.open = false;
+menu.firstElementChild.focus();
+});
+addEventListener('pagehide', () => { menu.open = false; });
+document.addEventListener('touchstart', () => {}, { passive: true });
+})();
+</script>
 </body>
 </html>

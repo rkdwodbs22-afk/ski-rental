@@ -1,8 +1,3 @@
-# skills:start
-/.claude/skills/ai-seo
-/.claude/skills/frontend-design
-/.claude/skills/web-design-guidelines
-# skills:end
 /.claude/
 /skills-lock.json
 node_modules/

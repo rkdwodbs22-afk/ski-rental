@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/display.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/text-400.woff2" crossorigin>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://rkdwodbs22-afk.github.io/ski-rental/#shop","name":"지산리조트 뽀드득렌탈샵","alternateName":["뽀드득렌탈샵","지산 뽀드득렌탈샵"],"description":"지산리조트 근처에서 스키·스노보드 장비와 스키복·보드복을 빌려주고 스키·스노보드 강습을 하는 렌탈샵입니다.","url":"https://rkdwodbs22-afk.github.io/ski-rental/","telephone":"+82-31-637-1141","image":["https://rkdwodbs22-afk.github.io/ski-rental/img/hero-wide-1440.jpg","https://rkdwodbs22-afk.github.io/ski-rental/img/boards-1200.jpg","https://rkdwodbs22-afk.github.io/ski-rental/img/wear-room-1123.jpg"],"address":{"@type":"PostalAddress","streetAddress":"마장면 지산로 150","addressLocality":"이천시","addressRegion":"경기도","postalCode":"17390","addressCountry":"KR"},"geo":{"@type":"GeoCoordinates","latitude":37.21356,"longitude":127.35933},"hasMap":"https://map.naver.com/p/entry/place/1363015159","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"03:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키 장비 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스노보드 장비 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키복·보드복 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키 강습"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스노보드 강습"}}],"sameAs":["https://map.naver.com/p/entry/place/1363015159","https://maps.app.goo.gl/MyPTjpciLnC71vjK7","https://www.instagram.com/bbododok_ski/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"첫 화면","item":"https://rkdwodbs22-afk.github.io/ski-rental/"},{"@type":"ListItem","position":2,"name":"강습","item":"https://rkdwodbs22-afk.github.io/ski-rental/lesson/"}]}]}</script>
 </head>
@@ -42,11 +43,14 @@
     <p>어린이부터 성인까지, 기초부터 상급까지 수준에 맞춰 가르칩니다.</p>
   </div>
 </header>
+<div class="sports">
+  <fieldset class="wrap"><legend>어떤 종목을 배우나요?</legend><div class="picks"><label class="pick"><input type="radio" name="sport" value="both" checked><span>둘 다 보기</span></label><label class="pick"><input type="radio" name="sport" value="board"><span>스노보드만</span></label><label class="pick"><input type="radio" name="sport" value="ski"><span>스키만</span></label></div></fieldset>
+</div>
 <section class="band white">
   <div class="wrap split">
     <h2>입문 과정</h2>
     <div>
-      <p>장비 이름과 신는 법부터 배웁니다. 4번과 5번만 종목에 따라 다릅니다.</p>
+      <p>장비 이름과 신는 법부터 배웁니다.<span class="both"> 4번과 5번만 종목에 따라 다릅니다.</span></p>
       <table>
         <thead><tr><th scope="col">순서</th><th scope="col">스노보드</th><th scope="col">스키</th></tr></thead>
         <tbody>
@@ -59,10 +63,10 @@
         </tbody>
       </table>
       <dl class="terms">
-        <div><dt>BBP</dt><dd>보드 위에 서는 기본자세입니다.</dd></div>
-        <div><dt>사이드슬립</dt><dd>보드를 가로로 두고 미끄러져 내려오는 기술입니다.</dd></div>
-        <div><dt>플루그 화렌</dt><dd>스키 뒤쪽을 벌려 A자로 만들고 내려오는 기술입니다.</dd></div>
-        <div><dt>플루그 보겐</dt><dd>A자를 유지하면서 방향을 바꾸는 기술입니다.</dd></div>
+        <div class="board"><dt>BBP</dt><dd>보드 위에 서는 기본자세입니다.</dd></div>
+        <div class="board"><dt>사이드슬립</dt><dd>보드를 가로로 두고 미끄러져 내려오는 기술입니다.</dd></div>
+        <div class="ski"><dt>플루그 화렌</dt><dd>스키 뒤쪽을 벌려 A자로 만들고 내려오는 기술입니다.</dd></div>
+        <div class="ski"><dt>플루그 보겐</dt><dd>A자를 유지하면서 방향을 바꾸는 기술입니다.</dd></div>
       </dl>
     </div>
   </div>
@@ -71,7 +75,7 @@
   <div class="wrap split">
     <h2>중급 과정</h2>
     <div>
-      <p>턴을 다듬고, 마지막에 트릭과 숏턴을 배웁니다.</p>
+      <p>턴을 다듬고, 마지막에 <span class="board">트릭</span><span class="both">과 </span><span class="ski">숏턴</span>을 배웁니다.</p>
       <table>
         <thead><tr><th scope="col">순서</th><th scope="col">스노보드</th><th scope="col">스키</th></tr></thead>
         <tbody>
@@ -108,5 +112,18 @@
   </div>
 </footer>
 <nav class="bar" aria-label="빠른 메뉴"><a class="call" href="tel:031-637-1141">전화하기</a><a href="../price/">요금</a><a href="../pickup/">픽업</a><a href="../location/">길찾기</a></nav>
+<script>(() => {
+const menu = document.querySelector('.menu');
+menu.classList.add('live');
+menu.addEventListener('click', (e) => { if (e.target === menu) menu.open = false; });
+document.addEventListener('keydown', (e) => {
+if (e.key !== 'Escape' || !menu.open) return;
+menu.open = false;
+menu.firstElementChild.focus();
+});
+addEventListener('pagehide', () => { menu.open = false; });
+document.addEventListener('touchstart', () => {}, { passive: true });
+})();
+</script>
 </body>
 </html>

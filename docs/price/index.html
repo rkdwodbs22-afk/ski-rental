@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="preload" as="font" type="font/woff2" href="../fonts/display.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/text-400.woff2" crossorigin>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SportingGoodsStore","@id":"https://rkdwodbs22-afk.github.io/ski-rental/#shop","name":"지산리조트 뽀드득렌탈샵","alternateName":["뽀드득렌탈샵","지산 뽀드득렌탈샵"],"description":"지산리조트 근처에서 스키·스노보드 장비와 스키복·보드복을 빌려주고 스키·스노보드 강습을 하는 렌탈샵입니다.","url":"https://rkdwodbs22-afk.github.io/ski-rental/","telephone":"+82-31-637-1141","image":["https://rkdwodbs22-afk.github.io/ski-rental/img/hero-wide-1440.jpg","https://rkdwodbs22-afk.github.io/ski-rental/img/boards-1200.jpg","https://rkdwodbs22-afk.github.io/ski-rental/img/wear-room-1123.jpg"],"address":{"@type":"PostalAddress","streetAddress":"마장면 지산로 150","addressLocality":"이천시","addressRegion":"경기도","postalCode":"17390","addressCountry":"KR"},"geo":{"@type":"GeoCoordinates","latitude":37.21356,"longitude":127.35933},"hasMap":"https://map.naver.com/p/entry/place/1363015159","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"03:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키 장비 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스노보드 장비 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키복·보드복 대여"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스키 강습"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"스노보드 강습"}}],"sameAs":["https://map.naver.com/p/entry/place/1363015159","https://maps.app.goo.gl/MyPTjpciLnC71vjK7","https://www.instagram.com/bbododok_ski/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"첫 화면","item":"https://rkdwodbs22-afk.github.io/ski-rental/"},{"@type":"ListItem","position":2,"name":"요금","item":"https://rkdwodbs22-afk.github.io/ski-rental/price/"}]}]}</script>
 </head>
@@ -47,6 +48,27 @@
     <h2 class="phone-title">요금 문의 전화</h2>
     <p><a class="phone" href="tel:031-637-1141">031-637-1141</a></p>
     <p>영업시간은 오전 8시부터 다음 날 새벽 3시까지입니다.</p>
+    <p class="now" data-open="8" data-close="3" data-from="2026-12-24" data-until="2027-02-28" data-yes="바로 전화하셔도 됩니다." data-no="오전 8시부터 전화해 주세요." hidden></p><script>(() => {
+const line = document.currentScript.previousElementSibling;
+const { open, close, from, until, yes, no } = line.dataset;
+const lit = (close - open + 24) % 24 || 24;
+const show = () => {
+const korea = new Date(Date.now() + 9 * 3600 * 1000);
+const today = korea.toISOString().slice(0, 10);
+const at = (korea.getUTCHours() - open + 24) % 24;
+const season = today >= from && today <= until;
+const head = document.createElement('b');
+head.textContent = at < lit ? '지금은 영업시간입니다.' : '지금은 영업시간이 아닙니다.';
+line.replaceChildren(head, ` ${at < lit ? yes : no}`);
+line.hidden = !season;
+line.classList.toggle('off', at >= lit);
+document.querySelectorAll('.lamps i').forEach((lamp, i) => lamp.classList.toggle('at', season && i === at));
+};
+show();
+setInterval(show, 60000);
+document.addEventListener('visibilitychange', show);
+})();
+</script>
   </div>
 </section>
 <section class="band">
@@ -61,6 +83,155 @@
         <li>키와 신발 사이즈</li>
       </ul>
       <p>미리 적어 두고 전화하면 한 번에 물어볼 수 있습니다.</p>
+      <template><details class="memo">
+        <summary class="btn btn-solid"><span class="open">전화 메모 만들기</span><span class="shut">전화 메모 접기</span></summary>
+        <form autocomplete="off">
+          <div>
+            <label class="day">오는 날<input type="date" name="day"></label>
+            <fieldset class="time"><legend>탈 시간</legend><div class="picks"><label class="pick"><input type="checkbox" name="time" value="오전"><span>오전</span></label><label class="pick"><input type="checkbox" name="time" value="오후"><span>오후</span></label><label class="pick"><input type="checkbox" name="time" value="야간"><span>야간</span></label><label class="pick"><input type="checkbox" name="time" value="심야"><span>심야</span></label></div></fieldset>
+            <div class="people"></div>
+            <template><fieldset class="person">
+              <legend></legend><button class="text-btn drop" type="button">빼기</button>
+              <label class="pick"><input type="radio" name="kind" value="스키"><span>스키</span></label><label class="pick"><input type="radio" name="kind" value="스노보드"><span>스노보드</span></label>
+              <label class="pick"><input type="checkbox" name="more" value="어린이"><span>어린이</span></label><label class="pick"><input type="checkbox" name="more" value="옷도 빌림"><span>옷도 빌리기</span></label>
+              <label class="size">키<input name="tall" inputmode="numeric" maxlength="6">cm</label>
+              <label class="size">신발<input name="foot" inputmode="numeric" maxlength="6">mm</label>
+            </fieldset><p class="undo"><span></span> <button class="text-btn" type="button">되돌리기</button></p></template>
+            <button class="btn add" type="button">한 명 더 추가</button>
+            <p class="full note" hidden>열 명까지 적을 수 있습니다. 더 많으면 인원만 전화로 알려 주세요.</p>
+            <fieldset class="ask"><legend>함께 물어볼 것</legend><div class="picks"><label class="pick"><input type="checkbox" name="ask" value="요금" checked><span>요금</span></label><label class="pick"><input type="checkbox" name="ask" value="결제와 할인"><span>결제와 할인</span></label><label class="pick"><input type="checkbox" name="ask" value="리프트 패키지"><span>리프트 패키지</span></label><label class="pick"><input type="checkbox" name="ask" value="헬멧·고글·보호대"><span>헬멧·고글·보호대</span></label><label class="pick"><input type="checkbox" name="ask" value="강습비"><span>강습비</span></label><label class="pick"><input type="checkbox" name="ask" value="마지막 픽업 시각"><span>마지막 픽업 시각</span></label><label class="pick"><input type="checkbox" name="ask" value="주차할 곳"><span>주차할 곳</span></label></div></fieldset>
+          </div>
+          <section class="paper" aria-label="전화 메모">
+            <p class="paper-text"></p>
+            <p class="more"><a class="btn btn-call" href="tel:031-637-1141">전화하기</a><button class="btn copy" type="button" data-head="뽀드득렌탈샵 031-637-1141"><span>메모 복사</span><span aria-hidden="true">복사했습니다</span></button><span class="said" role="status"></span></p>
+            <p class="note">이 메모는 매장으로 보내지지 않습니다. 보면서 전화해 주세요.</p>
+          </section>
+        </form>
+      </details></template><script>const copyOnPress = (button, getText) => {
+const status = button.parentElement.querySelector('[role=status]');
+let timer;
+button.addEventListener('click', async () => {
+const text = getText();
+let ok = true;
+try {
+await navigator.clipboard.writeText(text);
+} catch {
+const area = document.createElement('textarea');
+area.value = text;
+area.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+button.after(area);
+area.select();
+ok = document.execCommand('copy');
+area.remove();
+button.focus({ preventScroll: true });
+}
+button.classList.toggle('done', ok);
+status.classList.toggle('shown', !ok);
+status.textContent = ok ? '복사했습니다.' : '복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.';
+clearTimeout(timer);
+timer = setTimeout(() => {
+button.classList.remove('done');
+status.classList.remove('shown');
+status.textContent = '';
+}, ok ? 2000 : 8000);
+});
+};
+(() => {
+const holder = document.currentScript.previousElementSibling;
+const memo = document.importNode(holder.content, true).firstElementChild;
+const one = (query, el = memo) => el.querySelector(query);
+const all = (query, el = memo) => [...el.querySelectorAll(query)];
+const [blank, undo] = one('template').content.children;
+const list = one('.people');
+const add = one('.add');
+const paper = one('.paper-text');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const nth = ['첫', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'].map((word) => `${word} 번째 사람`);
+let made = 0;
+let dropped;
+const persons = () => all('.person', list);
+const picked = (el) => all('input:checked', el).map((input) => input.value);
+const pick = (el, values) => all('[type=checkbox],[type=radio]', el).forEach((input) => { input.checked = values.includes(input.value); });
+const addPerson = ({ picks = [], tall = '', foot = '' }) => {
+const person = blank.cloneNode(true);
+made += 1;
+all('[type=radio]', person).forEach((input) => { input.name = `kind-${made}`; });
+pick(person, picks);
+one('[name=tall]', person).value = tall;
+one('[name=foot]', person).value = foot;
+list.append(person);
+return person;
+};
+const read = () => ({
+day: one('[name=day]').value,
+time: picked(one('.time')),
+people: persons().map((person) => ({ picks: picked(person), tall: one('[name=tall]', person).value.trim(), foot: one('[name=foot]', person).value.trim() })),
+ask: picked(one('.ask')),
+});
+const dayText = (day) => {
+const date = new Date(`${day}T00:00`);
+return isNaN(date) ? day : date.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' });
+};
+const words = ({ day, time, people, ask }) => [
+day && `오는 날: ${dayText(day)}`,
+time.length && `탈 시간: ${time.join(', ')}`,
+`빌릴 사람: ${people.length}명`,
+...people.map(({ picks, tall, foot }, i) => {
+const parts = [...picks, tall && `키 ${tall}`, foot && `신발 ${foot}`].filter(Boolean);
+return parts.length && `${i + 1}. ${parts.join(', ')}`;
+}),
+ask.length && `물어볼 것: ${ask.join(', ')}`,
+].filter(Boolean).join('\n');
+const update = (keep) => {
+const now = read();
+persons().forEach((person, i) => {
+one('legend', person).textContent = nth[i];
+one('.drop', person).hidden = now.people.length === 1;
+one('.drop', person).setAttribute('aria-label', `${nth[i]} 빼기`);
+});
+add.hidden = now.people.length === nth.length;
+one('.full').hidden = !add.hidden;
+paper.textContent = words(now);
+if (keep) try { sessionStorage.setItem('call-memo', JSON.stringify(now)); } catch {}
+};
+const show = (person) => {
+update(true);
+person.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'instant' : 'smooth' });
+person.animate([{ opacity: 0, transform: calm.matches ? 'none' : 'translateY(-8px)' }, {}], { duration: 200, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+one('input', person).focus({ preventScroll: true });
+};
+memo.addEventListener('input', () => { undo.remove(); update(true); });
+add.addEventListener('click', () => { undo.remove(); show(addPerson({})); });
+list.addEventListener('click', (e) => {
+const person = e.target.closest('.drop')?.closest('.person');
+if (!person) return;
+const who = one('legend', person).textContent;
+dropped = person;
+one('span', undo).textContent = `${who}을 뺐습니다.`;
+one('button', undo).setAttribute('aria-label', `${who} 되돌리기`);
+person.replaceWith(undo);
+update(true);
+one('button', undo).focus({ preventScroll: true });
+});
+one('button', undo).addEventListener('click', () => { undo.replaceWith(dropped); show(dropped); });
+one('form').addEventListener('submit', (e) => e.preventDefault());
+one('[name=day]').min = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+copyOnPress(one('.copy'), () => `${one('.copy').dataset.head}\n${paper.textContent}`);
+try {
+const saved = JSON.parse(sessionStorage.getItem('call-memo'));
+one('[name=day]').value = saved.day;
+pick(one('.time'), saved.time);
+pick(one('.ask'), saved.ask);
+saved.people.forEach((person) => addPerson(person));
+memo.open = true;
+} catch {
+list.replaceChildren();
+addPerson({});
+}
+update(false);
+holder.replaceWith(memo);
+})();
+</script>
     </div>
   </div>
 </section>
@@ -91,7 +262,7 @@
       <div><dt>숏스키, 인라인스키, 해머보드</dt><dd>이번 시즌 대여 여부와 요금</dd></div>
       <div><dt>리프트 패키지</dt><dd>패키지 구성과 요금</dd></div>
       <div><dt>결제와 할인</dt><dd>결제 방법, 예약금, 할인 대상</dd></div>
-      <div><dt>강습비</dt><dd>인원과 시간에 따른 요금. <a class="keep" href="../lesson/">강습 과정</a>은 따로 정리했습니다.</dd></div>
+      <div><dt>강습비</dt><dd>인원과 시간에 따른 요금. <span class="keep"><a href="../lesson/">강습 과정</a>은</span> 따로 정리했습니다.</dd></div>
     </dl>
   </div>
 </section>
@@ -108,5 +279,18 @@
   </div>
 </footer>
 <nav class="bar" aria-label="빠른 메뉴"><a class="call" href="tel:031-637-1141">전화하기</a><a href="../price/" aria-current="page">요금</a><a href="../pickup/">픽업</a><a href="../location/">길찾기</a></nav>
+<script>(() => {
+const menu = document.querySelector('.menu');
+menu.classList.add('live');
+menu.addEventListener('click', (e) => { if (e.target === menu) menu.open = false; });
+document.addEventListener('keydown', (e) => {
+if (e.key !== 'Escape' || !menu.open) return;
+menu.open = false;
+menu.firstElementChild.focus();
+});
+addEventListener('pagehide', () => { menu.open = false; });
+document.addEventListener('touchstart', () => {}, { passive: true });
+})();
+</script>
 </body>
 </html>

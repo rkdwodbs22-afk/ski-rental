@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Script } from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const docs = join(root, 'docs');
@@ -13,6 +14,7 @@ const seen = { title: new Map(), description: new Map() };
 
 const files = (await readdir(docs, { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => f.split(sep).join('/')).sort();
 const urls = [];
+if (!(Date.parse(cfg.showOpenNow.from) <= Date.parse(cfg.showOpenNow.until))) problems.push('site.config.json: showOpenNow의 날짜를 확인하세요. 예: "2026-12-24"');
 
 for (const file of files) {
   const html = await readFile(join(docs, file), 'utf8');
@@ -36,6 +38,8 @@ for (const file of files) {
   if (hidden === (cfg.searchVisible && !isError)) bad(`noindex가 설정과 다름 (searchVisible=${cfg.searchVisible})`);
   if (/확인 필요|undefined|NaN|\[object/.test(text)) bad('빈 값이나 작성 메모가 남아 있음');
 
+  if (/<span class="keep">(?:(?!<\/span>)[\s\S])*<\/span>[가-힣]/.test(html)) bad('keep 묶음 바로 뒤에 글자가 붙어 있음. 조사까지 묶음 안에 넣으세요');
+  for (const [, code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) try { new Script(code); } catch (e) { bad(`자바스크립트 오류: ${e.message}`); }
   for (const [tag] of html.matchAll(/<img [^>]+>/g)) for (const attr of ['alt=', 'width=', 'height=']) if (!tag.includes(attr)) bad(`이미지에 ${attr} 없음: ${tag.slice(0, 80)}`);
 
   const targets = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]).concat([...html.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(' ')[0])));
