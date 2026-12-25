@@ -1,0 +1,29 @@
+{
+  "siteUrl": "https://rkdwodbs22-afk.github.io/ski-rental/",
+  "searchVisible": false,
+  "checkedOn": "2026-12-25",
+  "name": "뽀드득렌탈샵",
+  "fullName": "지산리조트 뽀드득렌탈샵",
+  "otherNames": ["뽀드득렌탈샵", "지산 뽀드득렌탈샵"],
+  "phone": "031-637-1141",
+  "season": "26/27시즌 12월 24일 오픈",
+  "hours": { "open": 8, "close": 3, "text": "오전 8시부터 다음 날 새벽 3시까지" },
+  "address": {
+    "full": "경기도 이천시 마장면 지산로 150",
+    "old": "경기도 이천시 마장면 해월리 82-1",
+    "region": "경기도",
+    "city": "이천시",
+    "street": "마장면 지산로 150",
+    "postalCode": "17390",
+    "lat": 37.21356,
+    "lng": 127.35933
+  },
+  "links": {
+    "naverMap": "https://map.naver.com/p/entry/place/1363015159",
+    "googleMap": "https://maps.app.goo.gl/MyPTjpciLnC71vjK7",
+    "instagram": "https://www.instagram.com/bbododok_ski/",
+    "slopeInfo": "https://www.jisanresort.co.kr/w/ski/slopes/info.asp",
+    "webcam": "https://www.jisanresort.co.kr/w/ski/slopes/webcam.asp",
+    "slopeMap": "https://www.jisanresort.co.kr/w/ski/slopes/map.asp"
+  }
+}

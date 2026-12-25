@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rkdwodbs22-afk.github.io/ski-rental/sitemap.xml

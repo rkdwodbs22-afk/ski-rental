@@ -1,0 +1,74 @@
+{
+  "hero-wide": {
+    "width": 1440,
+    "height": 900,
+    "widths": [
+      960,
+      1440
+    ]
+  },
+  "hero-tall": {
+    "width": 760,
+    "height": 1060,
+    "widths": [
+      520,
+      760
+    ]
+  },
+  "night-sky": {
+    "width": 1440,
+    "height": 326,
+    "widths": [
+      720,
+      1440
+    ]
+  },
+  "boards": {
+    "width": 1440,
+    "height": 1080,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "gear": {
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      640,
+      1200
+    ]
+  },
+  "wear-room": {
+    "width": 1123,
+    "height": 989,
+    "widths": [
+      640,
+      1123
+    ]
+  },
+  "wear-aisle": {
+    "width": 1128,
+    "height": 1440,
+    "widths": [
+      560,
+      1000
+    ]
+  },
+  "helmets": {
+    "width": 735,
+    "height": 490,
+    "widths": [
+      480,
+      735
+    ]
+  },
+  "hats": {
+    "width": 989,
+    "height": 790,
+    "widths": [
+      560,
+      989
+    ]
+  }
+}
